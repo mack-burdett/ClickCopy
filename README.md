@@ -32,3 +32,47 @@ Encrypted snippet bodies use Electron `safeStorage`, which ties decryption to yo
 ## App icon
 
 Put `assets/icon.ico` (or `icon.png`) in the project for the taskbar/window icon. Optional `assets/tray.png` for the tray. See [assets/README.md](assets/README.md) for extracting a generic Windows system icon.
+
+## Start at logon / wake (Task Scheduler)
+
+A hidden launcher avoids flashing a `cmd` window. From the project folder in PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\register-wake-task.ps1
+```
+
+That registers a **ClickCopy** task which:
+
+- Runs **15 seconds after you sign in**
+- Runs **10 seconds after wake from sleep**
+- Uses `wscript.exe` + `scripts/start-hidden.vbs` (no console)
+- Is marked **Hidden** in Task Scheduler
+- Ignores duplicate starts if ClickCopy is already in the tray
+
+Test it:
+
+```powershell
+Start-ScheduledTask -TaskName ClickCopy
+```
+
+Remove it:
+
+```powershell
+Unregister-ScheduledTask -TaskName ClickCopy -Confirm:$false
+```
+
+### Manual setup (Task Scheduler UI)
+
+If you prefer the GUI:
+
+1. Open **Task Scheduler** → **Create Task**
+2. **General**: name `ClickCopy`, run only when you are logged on, check **Hidden**
+3. **Triggers** → New:
+   - **At logon** (optional delay: 15 seconds)
+   - **On an event**: Log `System`, Source `Microsoft-Windows-Power-Troubleshooter`, Event ID `1` (resume from sleep), delay 10 seconds
+4. **Actions** → New:
+   - Program: `wscript.exe`
+   - Arguments: `"C:\Users\Jamin\OneDrive\Documents\GitHub\ClickCopy\scripts\start-hidden.vbs"`
+5. **Settings**: if the task is already running, **Do not start a new instance**
+6. **Conditions**: uncheck “Start only on AC power” if you use a laptop on battery

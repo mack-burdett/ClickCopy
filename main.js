@@ -306,7 +306,23 @@ ipcMain.handle('snippets:copy', (_event, id) => {
 
 ipcMain.handle('system:encryptionAvailable', () => safeStorage.isEncryptionAvailable());
 
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+if (!gotSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (mainWindow) {
+      mainWindow.show();
+      mainWindow.focus();
+    }
+  });
+}
+
 app.whenReady().then(() => {
+  if (!gotSingleInstanceLock) {
+    return;
+  }
+
   createWindow();
   createTray();
 
