@@ -1,0 +1,20 @@
+{
+  "name": "clickcopy",
+  "version": "1.0.0",
+  "description": "One-click clipboard snippets for local dev",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "keywords": [
+    "clipboard",
+    "snippets"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "^42.3.0"
+  }
+}

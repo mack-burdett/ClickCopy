@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>ClickCopy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>ClickCopy</h1>
+        <p class="subtitle">Click a row to copy. Drag ⠿ to reorder. Default sort is A–Z.</p>
+      </div>
+      <div class="header-actions">
+        <button id="sort-alpha-btn" class="btn" type="button" title="Reset to A–Z order">A–Z</button>
+        <button id="add-btn" class="btn primary" type="button">+ Add</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="snippet-list" class="snippet-list" aria-live="polite"></div>
+      <p id="empty-state" class="empty hidden">No snippets yet. Add one you reuse often.</p>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <dialog id="editor" class="editor">
+      <form id="editor-form" method="dialog">
+        <h2 id="editor-title">Add snippet</h2>
+        <label>
+          Label
+          <input id="label-input" type="text" maxlength="40" required placeholder="e.g. Stripe test key" />
+        </label>
+        <label>
+          Text
+          <textarea id="text-input" rows="6" required placeholder="Paste the text you copy often"></textarea>
+        </label>
+        <label class="checkbox-row">
+          <input id="encrypted-input" type="checkbox" />
+          Encrypt with Windows credential store (for API keys)
+        </label>
+        <p id="encryption-note" class="note hidden"></p>
+        <div class="editor-actions">
+          <button id="delete-btn" class="btn danger hidden" type="button">Delete</button>
+          <div class="spacer"></div>
+          <button class="btn" type="button" data-close>Cancel</button>
+          <button class="btn primary" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
